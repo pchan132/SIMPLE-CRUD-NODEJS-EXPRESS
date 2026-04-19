@@ -1,2 +1,27 @@
+# ============================================================
+# .gitignore — Tells Git which files/folders to EXCLUDE from
+# version control. These are files that are either generated,
+# contain secrets, or are machine-specific.
+# ============================================================
+
+# --- Node.js dependencies ---
+# The "node_modules" folder is where npm installs all packages.
+# It can be hundreds of megabytes. We never commit it because
+# anyone can recreate it by running "npm install" using the
+# package.json and package-lock.json files.
 node_modules/
+
+# --- Build output ---
 dist/
+
+# --- Environment variables ---
+# The .env file stores sensitive configuration like passwords,
+# API keys, and port numbers. Every developer (or server) has
+# their own .env, so we never commit it.
+.env
+
+# --- SQLite database file ---
+# Our database is a single file on disk. It's generated at
+# runtime and will differ on every machine. We don't want to
+# accidentally commit someone's local data.
+data/*.sqlite
